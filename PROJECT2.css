@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YURI SKIN — Korean Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf9f7;
+  --white: #ffffff;
+  --off-white: #f5f3ef;
+  --warm-white: #f0ede8;
+  --petal: rgba(255,255,255,0.85);
+  --dark: #1a1714;
+  --mid: #4a4540;
+  --light-text: #8a8480;
+  --border: rgba(26,23,20,0.1);
+  --shadow: rgba(26,23,20,0.06);
+  --accent: #c8b89a;
+  --accent-dark: #9a8070;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announcement {
+  background: var(--dark);
+  color: var(--warm-white);
+  text-align: center;
+  padding: 9px 20px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(250,249,247,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 60px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dark);
+  text-decoration: none;
+}
+.logo span { font-style: italic; font-weight: 300; color: var(--accent-dark); }
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--dark);
+  font-size: 18px;
+  padding: 4px;
+  transition: opacity .2s;
+  position: relative;
+}
+.icon-btn:hover { opacity: .6; }
+
+.cart-count {
+  position: absolute;
+  top: -4px; right: -6px;
+  background: var(--dark);
+  color: var(--white);
+  font-size: 9px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-switcher {
+  display: flex;
+  gap: 6px;
+}
+.lang-btn {
+  background: none;
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--mid);
+  border-radius: 2px;
+  transition: all .2s;
+}
+.lang-btn.active, .lang-btn:hover {
+  background: var(--dark);
+  color: var(--white);
+  border-color: var(--dark);
+}
+
+/* ── NAV ── */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 12px 60px;
+  border-top: 1px solid var(--border);
+}
+nav a {
+  text-decoration: none;
+  color: var(--mid);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: 4px 0;
+  position: relative;
+  transition: color .2s;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--dark);
+  transition: width .3s ease;
+}
+nav a:hover { color: var(--dark); }
+nav a:hover::after { width: 100%; }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8f6f2 0%, #ede9e2 50%, #f2ede8 100%);
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent-dark);
+}
+
+.hero-sub {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--light-text);
+  margin-bottom: 40px;
+  font-weight: 300;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 14px 42px;
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 13px 40px;
+  background: transparent;
+  color: var(--dark);
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--dark);
+  cursor: pointer;
+  transition: all .3s ease;
+  margin-left: 16px;
+}
+.btn-outline:hover {
+  background: var(--dark);
+  color: var(--white);
+}
+
+/* Decorative botanical SVG */
+.hero-botanical {
+  position: absolute;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.hero-botanical.left { left: -60px; bottom: 60px; width: 400px; transform: rotate(-15deg); }
+.hero-botanical.right { right: -40px; top: 40px; width: 350px; transform: rotate(20deg) scaleX(-1); }
+
+/* ── FALLING PETALS (only over product cards) ── */
+.petal-container {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 18px; height: 22px;
+  opacity: 0;
+  animation: petalFall linear infinite;
+  pointer-events: none;
+}
+.petal svg { width: 100%; height: 100%; }
+
+@keyframes petalFall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+  5% { opacity: 0.7; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(380px) rotate(360deg) translateX(30px); opacity: 0; }
+}
+
+/* ── CATEGORIES STRIP ── */
+.categories-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.categories-strip::-webkit-scrollbar { display: none; }
+
+.cat-tab {
+  flex-shrink: 0;
+  padding: 16px 28px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light-text);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+}
+.cat-tab:hover { color: var(--dark); }
+.cat-tab.active {
+  color: var(--dark);
+  border-bottom-color: var(--dark);
+  background: var(--white);
+}
+
+/* ── SECTION TITLES ── */
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--dark);
+}
+.section-title h2 em { font-style: italic; font-weight: 300; }
+
+/* ── PRODUCTS GRID ── */
+.products-section {
+  padding: 80px 60px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.product-card {
+  background: var(--white);
+  position: relative;
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+  border: 1px solid var(--border);
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px var(--shadow);
+}
+
+.product-image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: var(--warm-white);
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .5s ease;
+}
+.product-card:hover .product-img { transform: scale(1.05); }
+
+/* SVG product placeholder */
+.product-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  gap: 8px;
+}
+.product-placeholder svg { width: 60px; height: 60px; opacity: .4; }
+.product-placeholder span { font-size: 10px; letter-spacing: 1px; color: var(--light-text); }
+
+/* Petals wrapper on card */
+.card-petals {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26,23,20,0);
+  transition: background .3s ease;
+}
+.product-card:hover .play-overlay { background: rgba(26,23,20,0.12); }
+
+.play-btn {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all .3s ease;
+}
+.product-card:hover .play-btn { opacity: 1; transform: scale(1); }
+
+.badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--dark);
+  color: var(--white);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+.badge.sold-out { background: var(--light-text); }
+.badge.new { background: var(--accent-dark); }
+
+.product-info {
+  padding: 18px;
+}
+.brand-name {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light-text);
+  margin-bottom: 6px;
+}
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.product-price {
+  font-size: 13px;
+  color: var(--dark);
+  font-weight: 400;
+}
+.product-price .original { color: var(--light-text); text-decoration: line-through; margin-left: 8px; font-size: 12px; }
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 11px;
+  background: var(--dark);
+  color: var(--white);
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: background .2s;
+}
+.add-to-cart-btn:hover { background: var(--accent-dark); }
+
+/* ── FILTER SIDEBAR ── */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 50px;
+  padding: 80px 60px;
+}
+
+.filter-sidebar h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.filter-group {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+}
+.filter-group-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--dark);
+  font-weight: 400;
+}
+.filter-group-title span { font-size: 16px; color: var(--light-text); }
+.filter-options { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.filter-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--mid);
+  cursor: pointer;
+}
+.filter-opt input[type=checkbox] { accent-color: var(--dark); }
+
+.price-range { margin-top: 12px; }
+.price-range input[type=range] {
+  width: 100%;
+  accent-color: var(--dark);
+}
+.price-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--light-text); margin-top: 6px; }
+
+/* ── PRODUCT DETAIL MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,23,20,0.6);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  width: min(960px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  animation: modalIn .35s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--mid);
+  z-index: 10;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--dark); }
+
+/* Video modal */
+.video-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.video-modal-overlay.open { display: flex; }
+
+.video-modal {
+  position: relative;
+  width: min(800px, 94vw);
+  background: #000;
+  animation: modalIn .3s ease;
+}
+.video-modal video {
+  width: 100%;
+  display: block;
+  max-height: 70vh;
+}
+.video-modal-close {
+  position: absolute;
+  top: -44px; right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 30px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Gallery */
+.modal-gallery {
+  position: relative;
+  background: var(--warm-white);
+  overflow: hidden;
+}
+.modal-gallery .main-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+.modal-gallery .main-img-placeholder {
+  width: 100%;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--accent);
+}
+.modal-gallery .main-img-placeholder svg { width: 100px; opacity: .3; }
+
+.thumbnails {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  background: var(--off-white);
+}
+.thumbnail {
+  width: 64px; height: 64px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color .2s;
+  background: var(--warm-white);
+}
+.thumbnail.active { border-color: var(--dark); }
+
+/* Modal info */
+.modal-info {
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.modal-brand { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--light-text); margin-bottom: 8px; }
+.modal-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; line-height: 1.2; margin-bottom: 16px; }
+.modal-price { font-size: 22px; color: var(--dark); margin-bottom: 6px; }
+.modal-stock { font-size: 11px; color: var(--accent-dark); letter-spacing: 1px; margin-bottom: 24px; }
+
+.progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 24px; }
+.progress-fill { height: 100%; background: var(--accent-dark); border-radius: 2px; width: 25%; }
+
+.qty-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+}
+.qty-ctrl button {
+  width: 34px; height: 38px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--dark);
+  transition: background .15s;
+}
+.qty-ctrl button:hover { background: var(--off-white); }
+.qty-ctrl span {
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--dark);
+  min-width: 40px;
+  text-align: center;
+}
+
+.modal-add-btn {
+  flex: 1;
+  padding: 12px 20px;
+  background: #e0a0b8;
+  color: var(--white);
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s;
+}
+.modal-add-btn { background: var(--dark); }
+.modal-add-btn:hover { background: var(--accent-dark); }
+
+.modal-buy-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--accent-dark);
+  color: var(--white);
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background .2s;
+}
+.modal-buy-btn:hover { background: var(--dark); }
+
+.delivery-info {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.delivery-item { font-size: 11px; color: var(--mid); }
+.delivery-item strong { display: block; color: var(--dark); font-weight: 400; font-size: 12px; }
+
+/* ── TABS (Details / How to use / Ingredients) with multilang ── */
+.modal-tabs {
+  margin-top: 0;
+}
+.tab-header {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  padding: 10px 0;
+  margin-right: 24px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--light-text);
+  cursor: pointer;
+  transition: all .2s;
+  margin-bottom: -1px;
+}
+.tab-btn.active { color: var(--dark); border-bottom-color: var(--dark); }
+
+.tab-content { padding: 16px 0; display: none; }
+.tab-content.active { display: block; }
+
+/* Language content */
+.lang-content { display: none; }
+.lang-content.active { display: block; }
+
+.tab-text {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--mid);
+}
+.tab-text p + p { margin-top: 10px; }
+
+/* ── BRANDS STRIP ── */
+.brands-section {
+  padding: 60px 60px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--off-white);
+}
+.brands-title { text-align: center; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--light-text); margin-bottom: 32px; }
+.brands-scroll {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+}
+.brand-pill {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  color: var(--mid);
+  letter-spacing: 2px;
+  padding: 6px 18px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all .2s;
+}
+.brand-pill:hover { background: var(--dark); color: var(--white); border-color: var(--dark); }
+
+/* ── RITUAL BANNER ── */
+.ritual-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+}
+.ritual-img {
+  background: linear-gradient(135deg, #e8e3dc 0%, #d4cdc4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.ritual-img svg { width: 60%; opacity: .25; }
+.ritual-text {
+  background: var(--dark);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 70px 60px;
+}
+.ritual-text .eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+.ritual-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.ritual-text h2 em { font-style: italic; color: var(--accent); }
+.ritual-text p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.7); margin-bottom: 32px; font-weight: 300; }
+.btn-white {
+  display: inline-block;
+  padding: 13px 36px;
+  background: var(--white);
+  color: var(--dark);
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background .2s;
+  width: fit-content;
+}
+.btn-white:hover { background: var(--accent); }
+
+/* ── ROUTINE STEPS ── */
+.routine-section {
+  padding: 80px 60px;
+  background: var(--off-white);
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-top: 50px;
+}
+.step-card {
+  text-align: center;
+  padding: 30px 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  transition: transform .2s;
+  cursor: default;
+}
+.step-card:hover { transform: translateY(-3px); }
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.step-icon { font-size: 28px; margin-bottom: 10px; }
+.step-name {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.step-desc { font-size: 11px; color: var(--light-text); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  color: var(--white);
+  padding: 60px 60px 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+.footer-brand .logo { font-size: 22px; color: var(--white); margin-bottom: 14px; display: block; }
+.footer-brand p { font-size: 12px; color: rgba(255,255,255,.5); line-height: 1.7; max-width: 220px; }
+.footer-col h4 {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,.75);
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 10px;
+  transition: color .2s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-bottom p { font-size: 11px; color: rgba(255,255,255,.4); }
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  width: 52px; height: 52px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 5000;
+  box-shadow: 0 4px 20px rgba(37,211,102,.4);
+  cursor: pointer;
+  transition: transform .2s;
+}
+.whatsapp-float:hover { transform: scale(1.08); }
+.whatsapp-float svg { width: 28px; fill: #fff; }
+
+/* ── SEARCH OVERLAY ── */
+.search-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(250,249,247,0.97);
+  z-index: 10000;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+}
+.search-overlay.open { display: flex; }
+.search-box {
+  width: min(600px, 90vw);
+  text-align: center;
+}
+.search-box input {
+  width: 100%;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  border: none;
+  border-bottom: 1px solid var(--dark);
+  background: transparent;
+  padding: 12px 0;
+  text-align: center;
+  outline: none;
+  color: var(--dark);
+}
+.search-box input::placeholder { color: var(--border); }
+.search-close {
+  position: absolute;
+  top: 28px; right: 40px;
+  background: none; border: none;
+  font-size: 28px; cursor: pointer;
+  color: var(--mid);
+}
+
+/* ── CART DRAWER ── */
+.cart-drawer {
+  position: fixed;
+  right: -420px;
+  top: 0; bottom: 0;
+  width: 400px;
+  background: var(--white);
+  z-index: 10000;
+  box-shadow: -8px 0 40px var(--shadow);
+  transition: right .4s ease;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+.cart-drawer.open { right: 0; }
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; }
+.cart-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--mid); }
+.cart-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.cart-empty { text-align: center; padding: 60px 20px; }
+.cart-empty p { color: var(--light-text); font-size: 13px; margin-top: 12px; }
+.cart-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cart-item-img { width: 70px; height: 70px; background: var(--warm-white); flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; margin-bottom: 4px; }
+.cart-item-price { font-size: 13px; color: var(--dark); }
+.cart-item-remove { background: none; border: none; color: var(--light-text); font-size: 18px; cursor: pointer; align-self: flex-start; }
+.cart-footer {
+  padding: 24px 28px;
+  border-top: 1px solid var(--border);
+}
+.cart-total { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 14px; }
+.cart-total span:first-child { color: var(--light-text); }
+.cart-total span:last-child { font-family: 'Cormorant Garamond', serif; font-size: 20px; }
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--dark);
+  color: var(--white);
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s;
+}
+.checkout-btn:hover { background: var(--accent-dark); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--dark);
+  color: var(--white);
+  padding: 14px 22px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  z-index: 99999;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all .35s ease;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .steps-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .header-top { padding: 14px 20px; }
+  nav { padding: 10px 20px; gap: 20px; flex-wrap: wrap; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .products-section { padding: 50px 20px; }
+  .shop-layout { grid-template-columns: 1fr; padding: 30px 20px; }
+  .filter-sidebar { display: none; }
+  .ritual-banner { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .modal { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  footer { padding: 40px 20px; }
+}
+
+/* ── SCROLL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  Free delivery in Casablanca — Order before 17h for same-day dispatch &nbsp;·&nbsp; Livraison gratuite à Casablanca
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div style="display:flex;align-items:center;gap:18px;">
+      <button class="icon-btn" onclick="openSearch()" title="Search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+
+    <a href="#" class="logo">YURI <span>SKIN</span></a>
+
+    <div class="header-icons">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('ar')">AR</button>
+        <button class="lang-btn" onclick="setLang('ko')">한</button>
+      </div>
+      <button class="icon-btn" title="Account">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="icon-btn" onclick="toggleCart()" title="Cart" style="position:relative;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#" onclick="filterCat('all')">All</a>
+    <a href="#" onclick="filterCat('toner')">Toners</a>
+    <a href="#" onclick="filterCat('serum')">Serums</a>
+    <a href="#" onclick="filterCat('moisturizer')">Moisturizers</a>
+    <a href="#" onclick="filterCat('suncare')">Sun Care</a>
+    <a href="#" onclick="filterCat('cleanser')">Cleansers</a>
+    <a href="#" onclick="filterCat('mask')">Masks</a>
+    <a href="#" onclick="filterCat('eye')">Eye Care</a>
+    <a href="#" onclick="filterCat('essence')">Essences</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Botanical decorations -->
+  <div class="hero-botanical left">
+    <svg viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M150 480 C150 480 80 380 90 280 C100 180 160 120 150 20" stroke="#4a4540" stroke-width="2.5" fill="none"/>
+      <ellipse cx="120" cy="200" rx="55" ry="35" fill="#4a4540" transform="rotate(-30 120 200)"/>
+      <ellipse cx="175" cy="280" rx="50" ry="30" fill="#4a4540" transform="rotate(20 175 280)"/>
+      <ellipse cx="100" cy="320" rx="45" ry="28" fill="#4a4540" transform="rotate(-45 100 320)"/>
+    </svg>
+  </div>
+  <div class="hero-botanical right">
+    <svg viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M150 480 C150 480 80 380 90 280 C100 180 160 120 150 20" stroke="#4a4540" stroke-width="2.5" fill="none"/>
+      <ellipse cx="120" cy="200" rx="55" ry="35" fill="#4a4540" transform="rotate(-30 120 200)"/>
+      <ellipse cx="175" cy="280" rx="50" ry="30" fill="#4a4540" transform="rotate(20 175 280)"/>
+      <ellipse cx="100" cy="320" rx="45" ry="28" fill="#4a4540" transform="rotate(-45 100 320)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Korean Skincare Ritual</p>
+    <h1>Pure <em>Skin,</em><br>Pure <em>Beauty</em></h1>
+    <p class="hero-sub">Curated Korean skincare — formulated with nature, grounded in science</p>
+    <a href="#shop" class="btn-primary">Shop the Collection</a>
+    <a href="#routine" class="btn-outline">Discover Your Ritual</a>
+  </div>
+</section>
+
+<!-- CATEGORIES STRIP -->
+<div class="categories-strip" id="shop">
+  <button class="cat-tab active" onclick="filterCat('all', this)">All Products</button>
+  <button class="cat-tab" onclick="filterCat('toner', this)">Toner / Essence</button>
+  <button class="cat-tab" onclick="filterCat('serum', this)">Serum / Ampoule</button>
+  <button class="cat-tab" onclick="filterCat('moisturizer', this)">Moisturizer</button>
+  <button class="cat-tab" onclick="filterCat('suncare', this)">Sun Care</button>
+  <button class="cat-tab" onclick="filterCat('cleanser', this)">Cleanser</button>
+  <button class="cat-tab" onclick="filterCat('mask', this)">Mask</button>
+  <button class="cat-tab" onclick="filterCat('eye', this)">Eye Care</button>
+  <button class="cat-tab" onclick="filterCat('exfoliant', this)">Exfoliant</button>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section" id="products">
+  <div class="section-title reveal">
+    <span class="section-eyebrow">Carefully Selected</span>
+    <h2>Our <em>Bestsellers</em></h2>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section reveal">
+  <p class="brands-title">Featured Brands</p>
+  <div class="brands-scroll">
+    <div class="brand-pill">ANUA</div>
+    <div class="brand-pill">SKIN1004</div>
+    <div class="brand-pill">COSRX</div>
+    <div class="brand-pill">MIXSOON</div>
+    <div class="brand-pill">BEAUTY OF JOSEON</div>
+    <div class="brand-pill">INNISFREE</div>
+    <div class="brand-pill">ISNTREE</div>
+    <div class="brand-pill">MEDICUBE</div>
+    <div class="brand-pill">SOME BY MI</div>
+    <div class="brand-pill">TORRIDEN</div>
+    <div class="brand-pill">PURITO</div>
+    <div class="brand-pill">NUMBUZIN</div>
+  </div>
+</section>
+
+<!-- RITUAL BANNER -->
+<section class="ritual-banner">
+  <div class="ritual-img">
+    <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="150" cy="150" r="100" stroke="#4a4540" stroke-width="1" fill="none" stroke-dasharray="4 6"/>
+      <circle cx="150" cy="150" r="65" stroke="#4a4540" stroke-width="1.5" fill="none"/>
+      <path d="M150 50 C150 50 100 100 150 150 C200 200 150 250 150 250" stroke="#4a4540" stroke-width="1.5" fill="none"/>
+      <ellipse cx="120" cy="120" rx="30" ry="18" fill="#c8b89a" opacity=".4" transform="rotate(-25 120 120)"/>
+      <ellipse cx="180" cy="180" rx="25" ry="15" fill="#c8b89a" opacity=".3" transform="rotate(15 180 180)"/>
+      <text x="150" y="330" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" fill="#4a4540" letter-spacing="3">유리 스킨</text>
+    </svg>
+  </div>
+  <div class="ritual-text">
+    <span class="eyebrow">The Yuri Method</span>
+    <h2>Your Skin <em>Deserves</em><br>a True Ritual</h2>
+    <p>From the first cleanse to the final SPF — build a layered routine that transforms. Our Korean skincare experts curate each product for the Moroccan climate and skin types.</p>
+    <button class="btn-white">Build Your Routine</button>
+  </div>
+</section>
+
+<!-- ROUTINE STEPS -->
+<section class="routine-section" id="routine">
+  <div class="section-title reveal">
+    <span class="section-eyebrow">The Korean Method</span>
+    <h2>Your Daily <em>Ritual</em></h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">🫧</div>
+      <div class="step-name">Cleanser</div>
+      <div class="step-desc">Start with a gentle double cleanse. Oil cleanser removes makeup, foam cleanser purifies pores.</div>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">💧</div>
+      <div class="step-name">Toner</div>
+      <div class="step-desc">Balance skin pH and prep for absorption. A hydrating toner is the foundation of every routine.</div>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">✨</div>
+      <div class="step-name">Essence</div>
+      <div class="step-desc">The heart of Korean skincare. Light fermented formulas deeply nourish and renew skin cells.</div>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">04</div>
+      <div class="step-icon">🌿</div>
+      <div class="step-name">Serum</div>
+      <div class="step-desc">Targeted treatment — brightening, anti-aging, or acne-control. Apply before heavier products.</div>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">05</div>
+      <div class="step-icon">☀️</div>
+      <div class="step-name">Sun Care</div>
+      <div class="step-desc">Non-negotiable, every morning. Korean SPF formulas are ultra-light and skin-perfecting.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="font-size:22px;color:#fff;">YURI <span style="color:var(--accent);">SKIN</span></a>
+      <p style="margin-top:14px;">Korean skincare curated for you. Authentic brands, delivered across Morocco with love.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">New Arrivals</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">Serums</a>
+      <a href="#">Moisturizers</a>
+      <a href="#">Sun Care</a>
+      <a href="#">Gift Sets</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Track My Order</a>
+      <a href="#">Returns & Exchange</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 YURI SKIN. All rights reserved.</p>
+    <p>Casablanca, Morocco &nbsp;·&nbsp; yuriskin.ma</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float" onclick="window.open('https://wa.me/212600000000','_blank')">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()">×</button>
+  <div class="search-box">
+    <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--light-text);margin-bottom:24px;">Search Products</p>
+    <input type="text" placeholder="What are you looking for?" id="searchInput" onkeyup="handleSearch(event)">
+    <p style="margin-top:20px;font-size:11px;color:var(--light-text);">Try: ANUA, Toner Pad, Centella, SPF…</p>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <svg width="48" height="48" fill="none" stroke="var(--border)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0.00 MAD</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <!-- Gallery -->
+    <div class="modal-gallery" id="modalGallery">
+      <div class="main-img-placeholder" id="modalMainImg" onclick="openVideoModal()">
+        <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="10" width="60" height="100" rx="4"/>
+          <rect x="35" y="25" width="30" height="40" rx="2"/>
+          <line x1="35" y1="75" x2="65" y2="75"/>
+          <line x1="40" y1="85" x2="60" y2="85"/>
+          <circle cx="50" cy="45" r="8" fill="currentColor" opacity=".15"/>
+          <!-- Play icon -->
+          <circle cx="50" cy="45" r="12" stroke="currentColor" stroke-width="1.2" fill="rgba(255,255,255,0.6)"/>
+          <polygon points="46,40 58,45 46,50" fill="currentColor" opacity=".6"/>
+        </svg>
+      </div>
+      <div class="thumbnails" id="modalThumbs"></div>
+    </div>
+    <!-- Info -->
+    <div class="modal-info" id="modalInfo">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal-overlay" id="videoModal">
+  <div class="video-modal">
+    <button class="video-modal-close" onclick="closeVideoModal()">×</button>
+    <video id="videoPlayer" controls autoplay loop muted playsinline>
+      <source src="/mnt/user-data/uploads/WhatsApp_Video_2026-04-10_at_00_14_28.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+const products = [
+  {
+    id:1, brand:'ANUA', category:'toner',
+    name:'Heartleaf Pore Control Cleansing Oil 200ml',
+    price:299, originalPrice:null,
+    badge:'bestseller', soldOut:false,
+    color:'#e8ede8',
+    icon:'<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="currentColor" opacity=".3"/>',
+    details: {
+      en: "A lightweight cleansing oil that gently dissolves makeup, sunscreen, and impurities without stripping the skin. Enriched with Heartleaf (Houttuynia Cordata) extract to soothe and reduce redness. Suitable for sensitive and oily skin types.",
+      fr: "Une huile nettoyante légère qui dissout délicatement le maquillage, la crème solaire et les impuretés sans assécher la peau. Enrichie en extrait de Heartleaf pour apaiser et réduire les rougeurs. Convient aux peaux sensibles et grasses.",
+      ar: "زيت منظف خفيف يذيب المكياج وواقي الشمس والشوائب بلطف دون تجفيف البشرة. مُعزَّز بمستخلص نبات القلب لتهدئة البشرة وتقليل الاحمرار. مناسب للبشرة الحساسة والدهنية.",
+      ko: "메이크업과 선크림을 부드럽게 녹여주는 가벼운 클렌징 오일입니다. 어성초 추출물로 피부를 진정시키고 홍조를 줄여줍니다. 민감성 및 지성 피부에 적합합니다."
+    },
+    howToUse: {
+      en: "Apply 1-2 pumps to dry skin. Massage gently in circular motions for 30-60 seconds. Add a small amount of water to emulsify. Rinse thoroughly. Follow with a foam cleanser for double cleansing.",
+      fr: "Appliquer 1-2 pompes sur la peau sèche. Masser doucement en mouvements circulaires pendant 30 à 60 secondes. Ajouter un peu d'eau pour émulsifier. Rincer abondamment. Suivre d'un nettoyant moussant pour un double nettoyage.",
+      ar: "ضعي 1-2 ضغطة على البشرة الجافة. دلكي بلطف بحركات دائرية لمدة 30-60 ثانية. أضيفي القليل من الماء لتحويله إلى إيمولسيون. اشطفي جيداً. أتبعي بمنظف رغوي للتنظيف المزدوج.",
+      ko: "건조한 피부에 1-2펌프를 덜어냅니다. 30-60초간 원을 그리듯 부드럽게 마사지하세요. 소량의 물을 더해 유화시킨 후 충분히 헹구어 냅니다. 이중 세안을 위해 폼 클렌저로 마무리하세요."
+    },
+    ingredients: {
+      en: "Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Helianthus Annuus Seed Oil, Sorbitan Olivate, Houttuynia Cordata Extract, Centella Asiatica Leaf Extract, Niacinamide, Tocopherol.",
+      fr: "Triglycéride Caprylique/Caprique, Palmitate d'Éthylhexyle, Huile de Graines de Tournesol, Sorbitan Olivate, Extrait de Houttuynia Cordata, Extrait de Feuilles de Centella Asiatica, Niacinamide, Tocophérol.",
+      ar: "ثلاثي غليسيريد الكابريليك/الكابريك، بالميتات إيثيل هيكسيل، زيت بذور عباد الشمس، سوربيتان أوليفات، مستخلص هوتوينيا كورداتا، مستخلص أوراق السنتيلا أسياتيكا، نياسيناميد، توكوفيرول.",
+      ko: "카프릴릭/카프릭 트리글리세라이드, 에틸헥실 팔미테이트, 해바라기씨오일, 소르비탄 올리베이트, 어성초추출물, 병풀잎추출물, 나이아신아마이드, 토코페롤."
+    }
+  },
+  {
+    id:2, brand:'SKIN1004', category:'serum',
+    name:'Madagascar Centella Ampoule Foam 125ml',
+    price:239, originalPrice:null,
+    badge:'new', soldOut:false,
+    color:'#e8f0e8',
+    icon:'',
+    details: {
+      en: "A gentle foaming cleanser formulated with 100% pure Centella Asiatica extract from Madagascar. Deeply cleanses without disturbing the skin barrier. Perfect for sensitive, acne-prone skin.",
+      fr: "Un nettoyant moussant doux formulé avec 100% d'extrait pur de Centella Asiatica de Madagascar. Nettoie en profondeur sans perturber la barrière cutanée. Idéal pour les peaux sensibles et sujettes à l'acné.",
+      ar: "منظف رغوي لطيف يحتوي على 100% مستخلص نقي من نبات السنتيلا الأسياتيكا من مدغشقر. ينظف بعمق دون الإخلال بالحاجز الجلدي. مثالي للبشرة الحساسة والمعرضة للحبوب.",
+      ko: "마다가스카르산 100% 순수 병풀 추출물로 만든 순한 폼 클렌저입니다. 피부 장벽을 해치지 않으면서 깊이 세정합니다. 민감성·트러블성 피부에 완벽합니다."
+    },
+    howToUse: {
+      en: "Wet face with lukewarm water. Apply a small amount and work into a lather. Gently massage onto face and rinse thoroughly. Use morning and evening.",
+      fr: "Mouiller le visage avec de l'eau tiède. Appliquer une petite quantité et faire mousser. Masser doucement le visage et rincer soigneusement. Utiliser matin et soir.",
+      ar: "بللي وجهك بالماء الفاتر. ضعي كمية صغيرة وكوني رغوة. دلكي وجهك بلطف ثم اشطفي جيداً. استخدمي صباحاً ومساءً.",
+      ko: "미지근한 물로 얼굴을 적신 후 소량을 덜어 거품을 낸 다음 얼굴에 부드럽게 마사지하고 충분히 헹구어 냅니다. 아침저녁으로 사용하세요."
+    },
+    ingredients: {
+      en: "Water, Glycerin, Cocamidopropyl Betaine, Sodium Cocoyl Isethionate, Centella Asiatica Extract (10,000ppm), Madecassoside, Asiaticoside, Panthenol, Allantoin.",
+      fr: "Eau, Glycérine, Cocamidopropyl Bétaïne, Isethionate de Sodium Cocoyle, Extrait de Centella Asiatica (10 000 ppm), Madecassoside, Asiaticoside, Panthénol, Allantoïne.",
+      ar: "ماء، جليسرين، بيتاين كوكاميدوبروبيل، إيزيثيونات صوديوم كوكويل، مستخلص سنتيلا أسياتيكا (10,000 جزء في المليون)، ماديكاسوسيد، أسياتيكوسيد، بانثينول، ألانتوين.",
+      ko: "정제수, 글리세린, 코카미도프로필베타인, 소듐코코일이세티오네이트, 병풀추출물(10,000ppm), 마데카소사이드, 아시아티코사이드, 판테놀, 알란토인."
+    }
+  },
+  {
+    id:3, brand:'MIXSOON', category:'suncare',
+    name:'Centella Sun Cream SPF50+ 50g',
+    price:189, originalPrice:220,
+    badge:null, soldOut:false,
+    color:'#f5f0e8',
+    icon:'',
+    details: {
+      en: "A lightweight sun cream that protects against UVA/UVB rays with SPF50+/PA++++. Centella Asiatica soothes while the formula leaves a smooth, non-greasy finish. No white cast.",
+      fr: "Une crème solaire légère qui protège contre les rayons UVA/UVB avec SPF50+/PA++++. La Centella Asiatica apaise la peau tandis que la formule laisse un fini lisse et non gras. Aucun effet blanc.",
+      ar: "كريم حماية من الشمس خفيف يحمي من أشعة UVA/UVB بعامل حماية SPF50+/PA++++. تعمل السنتيلا على تهدئة البشرة مع إنهاء ناعم وغير دهني. بدون بياض.",
+      ko: "SPF50+/PA++++ 자외선A/B를 모두 차단하는 가벼운 선크림입니다. 병풀이 피부를 진정시키며 끈적임 없이 매끄러운 마무리를 선사합니다. 백탁 없음."
+    },
+    howToUse: {
+      en: "Apply generously as the last step in your morning routine, 15-20 minutes before sun exposure. Reapply every 2 hours when outdoors.",
+      fr: "Appliquer généreusement comme dernière étape de votre routine matinale, 15 à 20 minutes avant l'exposition au soleil. Réappliquer toutes les 2 heures en plein air.",
+      ar: "ضعيه بسخاء كآخر خطوة في روتينك الصباحي قبل 15-20 دقيقة من التعرض للشمس. أعيدي الوضع كل ساعتين عند التواجد في الخارج.",
+      ko: "외출 15-20분 전 아침 루틴의 마지막 단계로 넉넉하게 발라주세요. 야외에서는 2시간마다 덧발라주세요."
+    },
+    ingredients: {
+      en: "Zinc Oxide, Titanium Dioxide, Centella Asiatica Extract, Niacinamide, Glycerin, Panthenol, Tocopherol, Dimethicone.",
+      fr: "Oxyde de Zinc, Dioxyde de Titane, Extrait de Centella Asiatica, Niacinamide, Glycérine, Panthénol, Tocophérol, Diméthicone.",
+      ar: "أكسيد الزنك، ثاني أكسيد التيتانيوم، مستخلص سنتيلا أسياتيكا، نياسيناميد، جليسرين، بانثينول، توكوفيرول، ديميثيكون.",
+      ko: "징크옥사이드, 티타늄디옥사이드, 병풀추출물, 나이아신아마이드, 글리세린, 판테놀, 토코페롤, 디메치콘."
+    }
+  },
+  {
+    id:4, brand:'COSRX', category:'serum',
+    name:'Advanced Snail 96 Mucin Power Essence 100ml',
+    price:259, originalPrice:null,
+    badge:'bestseller', soldOut:false,
+    color:'#f0ede8',
+    icon:'',
+    details: {
+      en: "Formulated with 96% snail secretion filtrate, this essence deeply moisturizes, regenerates and repairs damaged skin. Lightweight and absorbs instantly for all skin types.",
+      fr: "Formulée avec 96% de filtrat de sécrétion d'escargot, cette essence hydrate intensément, régénère et répare la peau endommagée. Légère et à absorption rapide pour tous types de peau.",
+      ar: "مُصاغة بنسبة 96% من مُستخلص إفراز الحلزون، تُرطِّب هذه الجوهرة البشرة بعمق، وتُجدد وتُصلح البشرة التالفة. خفيفة وتُمتص فوراً لجميع أنواع البشرة.",
+      ko: "96% 달팽이 분비 여과물로 만든 이 에센스는 피부를 깊이 보습하고 손상된 피부를 재생·수복합니다. 가볍고 즉시 흡수되어 모든 피부 타입에 적합합니다."
+    },
+    howToUse: {
+      en: "After toner, dispense a small amount and pat gently into the skin until fully absorbed. Use morning and evening. Can be layered with other serums.",
+      fr: "Après le tonique, appliquer une petite quantité et tapoter doucement jusqu'à complète absorption. Utiliser matin et soir. Peut être superposé avec d'autres sérums.",
+      ar: "بعد التونر، ضعي كمية صغيرة وربتي على البشرة حتى يُمتص بالكامل. استخدمي صباحاً ومساءً. يمكن استخدامه مع سيروم آخر.",
+      ko: "토너 후 소량을 덜어 피부에 완전히 흡수될 때까지 가볍게 두드려 바릅니다. 아침저녁으로 사용하세요. 다른 세럼과 레이어링 가능합니다."
+    },
+    ingredients: {
+      en: "Snail Secretion Filtrate (96%), Betaine, Sodium Hyaluronate, Allantoin, Panthenol, Arginine, Tremella Fuciformis Sporocarp Extract.",
+      fr: "Filtrat de Sécrétion d'Escargot (96%), Bétaïne, Hyaluronate de Sodium, Allantoïne, Panthénol, Arginine, Extrait de Sporocarpe de Tremella Fuciformis.",
+      ar: "مُستخلص إفراز الحلزون (96%)، بيتاين، هيالورونات الصوديوم، ألانتوين، بانثينول، أرجينين، مستخلص ثمار ترميلا فوسيفورميس.",
+      ko: "달팽이분비여과물(96%), 베타인, 소듐하이알루로네이트, 알란토인, 판테놀, 아르기닌, 흰목이버섯추출물."
+    }
+  },
+  {
+    id:5, brand:'BEAUTY OF JOSEON', category:'moisturizer',
+    name:'Relief Sun: Rice + Probiotics SPF50+ 50ml',
+    price:219, originalPrice:null,
+    badge:null, soldOut:false,
+    color:'#ede8e0',
+    icon:'',
+    details: {
+      en: "A cult-favourite hybrid sunscreen and moisturizer enriched with rice and probiotics. Leaves skin with a natural glow, blurs pores, and offers lasting hydration. The go-to daily SPF.",
+      fr: "Un écran solaire hybride et hydratant culte enrichi en riz et probiotiques. Laisse la peau avec un éclat naturel, floute les pores et offre une hydratation durable. L'incontournable SPF quotidien.",
+      ar: "واقي شمس هجين ومُرطِّب محبوب مُعزَّز بالأرز والبروبيوتيك. يمنح البشرة توهجاً طبيعياً، ويُخفف مظهر المسام، ويوفر ترطيباً طويل الأمد.",
+      ko: "쌀과 유산균으로 강화된 인기 하이브리드 선크림 겸 보습제입니다. 자연스러운 광채를 남기고 모공을 커버하며 지속적인 보습을 제공합니다."
+    },
+    howToUse: {
+      en: "Apply as the final step in your AM routine. Use generously and evenly all over the face. Reapply every 2 hours during sun exposure.",
+      fr: "Appliquer en dernière étape de votre routine AM. Utiliser généreusement et uniformément sur tout le visage. Réappliquer toutes les 2 heures en cas d'exposition au soleil.",
+      ar: "ضعيه كخطوة أخيرة في روتينك الصباحي. استخدميه بسخاء وبالتساوي على الوجه. أعيدي الوضع كل ساعتين عند التعرض للشمس.",
+      ko: "AM 루틴의 마지막 단계에 바릅니다. 얼굴 전체에 넉넉하고 균일하게 발라주세요. 자외선 노출 시 2시간마다 덧바릅니다."
+    },
+    ingredients: {
+      en: "Zinc Oxide, Titanium Dioxide, Oryza Sativa (Rice) Extract, Lactobacillus Ferment, Niacinamide, Adenosine, Glycerin, Betaine.",
+      fr: "Oxyde de Zinc, Dioxyde de Titane, Extrait de Riz (Oryza Sativa), Ferment de Lactobacille, Niacinamide, Adénosine, Glycérine, Bétaïne.",
+      ar: "أكسيد الزنك، ثاني أكسيد التيتانيوم، مستخلص الأرز، مخمر اللاكتوباسيلوس، نياسيناميد، أدينوزين، جليسرين، بيتاين.",
+      ko: "징크옥사이드, 티타늄디옥사이드, 쌀추출물, 락토바실러스발효물, 나이아신아마이드, 아데노신, 글리세린, 베타인."
+    }
+  },
+  {
+    id:6, brand:'ISNTREE', category:'toner',
+    name:'Hyaluronic Acid Toner 200ml',
+    price:175, originalPrice:null,
+    badge:'new', soldOut:false,
+    color:'#e8eef5',
+    icon:'',
+    details: {
+      en: "A hydration-first toner packed with 5 types of hyaluronic acid and Beta-Glucan. Instantly plumps, softens, and preps skin for the next steps of your routine. Fragrance-free and safe for sensitive skin.",
+      fr: "Un tonique axé sur l'hydratation chargé en 5 types d'acide hyaluronique et de Bêta-Glucane. Repulpe, adoucit instantanément et prépare la peau. Sans parfum, sûr pour les peaux sensibles.",
+      ar: "تونر مُركَّز على الترطيب مُحمَّل بـ5 أنواع من حمض الهيالورونيك والبيتا جلوكان. يملأ البشرة ويُلينها فوراً ويُهيئها للخطوات التالية. خالٍ من العطور، آمن للبشرة الحساسة.",
+      ko: "5가지 히알루론산과 베타글루칸이 가득한 보습 특화 토너입니다. 즉각적으로 볼륨감을 채워주고 부드럽게 만들어 다음 루틴 단계를 준비시켜 줍니다. 무향, 민감성 피부에 안전합니다."
+    },
+    howToUse: {
+      en: "After cleansing, apply 3-4 drops to cotton pad or directly onto palms. Pat into skin gently until absorbed. Can be used multiple times for the 7-skin method.",
+      fr: "Après le nettoyage, appliquer 3 à 4 gouttes sur un coton ou directement dans les paumes. Tapoter doucement jusqu'à absorption. Peut être utilisé plusieurs fois pour la méthode des 7 peaux.",
+      ar: "بعد التنظيف، ضعي 3-4 قطرات على قطنة أو مباشرة على راحتي اليدين. ربتي برفق حتى يُمتص. يمكن استخدامه عدة مرات لطريقة الـ7 بشرات.",
+      ko: "세안 후 3-4방울을 화장솜이나 손바닥에 덜어냅니다. 피부에 흡수될 때까지 가볍게 두드려 바릅니다. 7스킨 방법을 위해 여러 번 레이어링 할 수 있습니다."
+    },
+    ingredients: {
+      en: "Water, Betaine, Glycerin, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Beta-Glucan, Centella Asiatica Extract, Panthenol.",
+      fr: "Eau, Bétaïne, Glycérine, Hyaluronate de Sodium, Acide Hyaluronique Hydrolysé, Acide Hyaluronique, Crosspolymère d'Hyaluronate de Sodium, Bêta-Glucane, Extrait de Centella Asiatica, Panthénol.",
+      ar: "ماء، بيتاين، جليسرين، هيالورونات الصوديوم، حمض هيالورونيك مُحلَّل، حمض هيالورونيك، كروسبوليمر هيالورونات الصوديوم، بيتا جلوكان، مستخلص سنتيلا أسياتيكا، بانثينول.",
+      ko: "정제수, 베타인, 글리세린, 소듐하이알루로네이트, 가수분해히알루론산, 히알루론산, 소듐하이알루로네이트크로스폴리머, 베타글루칸, 병풀추출물, 판테놀."
+    }
+  },
+  {
+    id:7, brand:'SOME BY MI', category:'mask',
+    name:'AHA BHA PHA 30 Days Miracle Toner 150ml',
+    price:159, originalPrice:199,
+    badge:null, soldOut:false,
+    color:'#f5e8e8',
+    icon:'',
+    details: {
+      en: "A miracle toner with triple acid complex (AHA, BHA, PHA) to exfoliate dead skin cells, unclog pores, and improve skin texture in 30 days. Suitable for acne-prone skin.",
+      fr: "Un tonique miracle avec un complexe triple acide (AHA, BHA, PHA) pour exfolier les cellules mortes, déboucher les pores et améliorer la texture de la peau en 30 jours. Pour les peaux à tendance acnéique.",
+      ar: "تونر معجزة بمركب الأحماض الثلاثي (AHA, BHA, PHA) لتقشير خلايا الجلد الميتة وفتح المسام وتحسين ملمس البشرة في 30 يوماً. مناسب للبشرة المعرضة للحبوب.",
+      ko: "AHA, BHA, PHA 트리플 산 복합체가 담긴 30일 기적의 토너입니다. 각질을 제거하고 모공을 개선하며 피부 결을 정돈시켜 줍니다. 트러블성 피부에 적합합니다."
+    },
+    howToUse: {
+      en: "After cleansing, apply to a cotton pad and gently sweep over the face, avoiding eye area. Begin with 2-3 times per week and gradually increase. Always follow with SPF in the morning.",
+      fr: "Après le nettoyage, appliquer sur un coton et passer délicatement sur le visage en évitant le contour des yeux. Commencer 2-3 fois par semaine et augmenter progressivement. Toujours suivre d'une protection solaire le matin.",
+      ar: "بعد التنظيف، ضعي على قطنة ومرريها برفق على الوجه متجنبةً منطقة العيون. ابدئي بـ2-3 مرات أسبوعياً وزيدي تدريجياً. اتبعي دائماً بواقي الشمس صباحاً.",
+      ko: "세안 후 화장솜에 적셔 눈가를 피해 얼굴 전체에 가볍게 닦아냅니다. 주 2-3회로 시작해 점진적으로 늘려주세요. 아침에는 반드시 자외선 차단제를 바르세요."
+    },
+    ingredients: {
+      en: "Glycolic Acid (AHA), Salicylic Acid (BHA), Gluconolactone (PHA), Niacinamide, Tea Tree Extract, Centella Asiatica Extract, Aloe Vera Extract, Allantoin.",
+      fr: "Acide Glycolique (AHA), Acide Salicylique (BHA), Gluconolactone (PHA), Niacinamide, Extrait d'Arbre à Thé, Extrait de Centella Asiatica, Extrait d'Aloe Vera, Allantoïne.",
+      ar: "حمض الجليكوليك (AHA)، حمض الساليسيليك (BHA)، غلوكونولاكتون (PHA)، نياسيناميد، مستخلص شجرة الشاي، مستخلص سنتيلا أسياتيكا، مستخلص الألوفيرا، ألانتوين.",
+      ko: "글리콜산(AHA), 살리실산(BHA), 글루코노락톤(PHA), 나이아신아마이드, 티트리추출물, 병풀추출물, 알로에베라추출물, 알란토인."
+    }
+  },
+  {
+    id:8, brand:'TORRIDEN', category:'serum',
+    name:'Dive-In Low Molecular Hyaluronic Acid Serum 50ml',
+    price:229, originalPrice:null,
+    badge:null, soldOut:true,
+    color:'#e8f2f8',
+    icon:'',
+    details: {
+      en: "5 types of low molecular weight hyaluronic acid penetrate deep into the skin to deliver lasting hydration. Lightweight water-type serum that layers seamlessly under any moisturizer.",
+      fr: "5 types d'acide hyaluronique de faible poids moléculaire pénètrent profondément dans la peau pour une hydratation durable. Sérum aqueux léger qui se superpose sans difficulté sous n'importe quel hydratant.",
+      ar: "5 أنواع من حمض الهيالورونيك منخفض الوزن الجزيئي تتغلغل عميقاً في البشرة لتوفير ترطيب دائم. سيروم مائي خفيف يُطبَّق بسلاسة تحت أي مُرطِّب.",
+      ko: "5가지 저분자 히알루론산이 피부 깊숙이 침투하여 지속적인 보습을 공급합니다. 어떤 보습제 아래에도 자연스럽게 레이어링되는 가벼운 워터 타입 세럼입니다."
+    },
+    howToUse: {
+      en: "After toner and essence, apply 2-3 drops to fingertips and pat into face and neck. Layer with moisturizer for best results.",
+      fr: "Après le tonique et l'essence, appliquer 2 à 3 gouttes sur les doigts et tapoter sur le visage et le cou. Superposer avec un hydratant pour de meilleurs résultats.",
+      ar: "بعد التونر والجوهرة، ضعي 2-3 قطرات على أطراف الأصابع وربتي على الوجه والرقبة. ضعي فوقه مُرطِّباً للحصول على أفضل النتائج.",
+      ko: "토너와 에센스 후 2-3방울을 손끝에 덜어 얼굴과 목에 두드려 바릅니다. 보습제와 함께 레이어링하면 가장 좋은 효과를 얻을 수 있습니다."
+    },
+    ingredients: {
+      en: "Water, Glycerin, Sodium Hyaluronate (5 types), Beta-Glucan, Panthenol, Allantoin, Centella Asiatica Extract, Ceramide NP.",
+      fr: "Eau, Glycérine, Hyaluronate de Sodium (5 types), Bêta-Glucane, Panthénol, Allantoïne, Extrait de Centella Asiatica, Céramide NP.",
+      ar: "ماء، جليسرين، هيالورونات الصوديوم (5 أنواع)، بيتا جلوكان، بانثينول، ألانتوين، مستخلص سنتيلا أسياتيكا، سيراميد NP.",
+      ko: "정제수, 글리세린, 소듐하이알루로네이트(5종), 베타글루칸, 판테놀, 알란토인, 병풀추출물, 세라마이드NP."
+    }
+  }
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────
+let currentLang = 'en';
+let currentFilter = 'all';
+let cart = [];
+let activeModal = null;
+
+// ── LANGUAGE ──────────────────────────────────────────────────────────
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  // Update open modal if any
+  if (activeModal) {
+    updateModalLang();
+  }
+}
+
+// ── FILTER ────────────────────────────────────────────────────────────
+function filterCat(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderProducts();
+}
+
+// ── RENDER PRODUCTS ───────────────────────────────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const list = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-image-wrap" style="background:${p.color}">
+        <div class="product-placeholder">
+          <svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="5" width="50" height="90" rx="6"/>
+            <rect x="25" y="20" width="30" height="40" rx="3"/>
+            <ellipse cx="40" cy="85" rx="10" ry="6"/>
+            <line x1="28" y1="68" x2="52" y2="68"/>
+          </svg>
+          <span>${p.category.toUpperCase()}</span>
+        </div>
+        <!-- Falling petals on card -->
+        <div class="card-petals" id="petals-${p.id}"></div>
+        <div class="play-overlay">
+          <div class="play-btn">
+            <svg width="16" height="16" fill="var(--dark)" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        ${p.badge ? `<div class="badge ${p.soldOut ? 'sold-out' : p.badge === 'new' ? 'new' : ''}">${p.soldOut ? 'Sold Out' : p.badge}</div>` : ''}
+        ${p.soldOut ? `<div class="badge sold-out" style="top:auto;bottom:12px;left:auto;right:0;left:0;margin:auto;width:fit-content;">Sold Out</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="brand-name">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">
+          ${p.price} MAD
+          ${p.originalPrice ? `<span class="original">${p.originalPrice} MAD</span>` : ''}
+        </div>
+        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(${p.id})">
+          ${p.soldOut ? 'Sold Out' : 'Add to Cart'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+
+  // Start petals after render
+  list.forEach(p => initPetals(p.id));
+
+  // Reveal animations
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}
+
+// ── PETALS (only on product card) ────────────────────────────────────
+function createPetalSVG() {
+  return `<svg viewBox="0 0 20 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="10" cy="13" rx="8" ry="11" fill="white" opacity="0.75" transform="rotate(-15 10 13)"/>
+    <line x1="10" y1="2" x2="10" y2="24" stroke="rgba(200,184,154,0.3)" stroke-width="0.8"/>
+  </svg>`;
+}
+
+function initPetals(id) {
+  const container = document.getElementById(`petals-${id}`);
+  if (!container) return;
+  container.innerHTML = '';
+  const count = 5 + Math.floor(Math.random() * 4);
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    const left = 5 + Math.random() * 85;
+    const duration = 2.5 + Math.random() * 3;
+    const delay = Math.random() * 4;
+    petal.style.cssText = `
+      left: ${left}%;
+      animation-duration: ${duration}s;
+      animation-delay: ${delay}s;
+      animation-name: petalFall;
+      width: ${14 + Math.random() * 8}px;
+      height: ${18 + Math.random() * 8}px;
+    `;
+    petal.innerHTML = createPetalSVG();
+    container.appendChild(petal);
+  }
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  activeModal = p;
+
+  // Gallery
+  const thumbsHtml = `
+    <div class="thumbnail active" style="background:${p.color};display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 40 55" fill="none" stroke="rgba(100,90,80,0.4)" stroke-width="1.2" width="30" height="38"><rect x="5" y="2" width="30" height="50" rx="4"/><rect x="11" y="10" width="18" height="24" rx="2"/></svg>
+    </div>
+    <div class="thumbnail" style="background:${p.color};opacity:.7;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 40 55" fill="none" stroke="rgba(100,90,80,0.4)" stroke-width="1.2" width="30" height="38"><ellipse cx="20" cy="25" rx="15" ry="22"/></svg>
+    </div>
+    <div class="thumbnail" style="background:${p.color};opacity:.5;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 40 55" fill="none" stroke="rgba(100,90,80,0.4)" stroke-width="1.2" width="30" height="38"><path d="M5 10 Q20 2 35 10 Q35 40 20 53 Q5 40 5 10Z"/></svg>
+    </div>
+  `;
+  document.getElementById('modalThumbs').innerHTML = thumbsHtml;
+
+  // Main image area (click = video)
+  const mainArea = document.getElementById('modalMainImg');
+  mainArea.style.cssText = `width:100%;height:420px;display:flex;align-items:center;justify-content:center;background:${p.color};cursor:pointer;`;
+  mainArea.innerHTML = `
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--accent-dark);">
+      <svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.5" width="80" height="110">
+        <rect x="12" y="5" width="56" height="95" rx="6"/>
+        <rect x="22" y="20" width="36" height="45" rx="3"/>
+        <ellipse cx="40" cy="90" rx="10" ry="6"/>
+      </svg>
+      <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.8);padding:10px 20px;border-radius:24px;">
+        <svg width="14" height="14" fill="var(--dark)" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        <span style="font-size:10px;letter-spacing:2px;color:var(--dark);text-transform:uppercase;">Watch Video</span>
+      </div>
+    </div>
+  `;
+  mainArea.onclick = openVideoModal;
+
+  // Info panel
+  document.getElementById('modalInfo').innerHTML = buildModalInfo(p);
+
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function buildModalInfo(p) {
+  const l = currentLang;
+  return `
+    <div class="modal-brand">${p.brand}</div>
+    <div class="modal-title">${p.name}</div>
+    <div class="modal-price">${p.price} MAD ${p.originalPrice ? `<span style="font-size:14px;color:var(--light-text);text-decoration:line-through;margin-left:8px;">${p.originalPrice} MAD</span>` : ''}</div>
+    <div class="modal-stock">${p.soldOut ? '⚠ Sold Out' : '✓ In Stock — Low Stock'}</div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+
+    <div class="qty-row">
+      <div class="qty-ctrl">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qtyVal">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+      <button class="modal-add-btn" onclick="addToCart(${p.id}); closeModal();">
+        ${p.soldOut ? 'Sold Out' : 'Add to Cart'}
+      </button>
+    </div>
+    <button class="modal-buy-btn">Buy It Now</button>
+
+    <div class="delivery-info">
+      <div class="delivery-item">
+        <strong>Casablanca</strong>
+        20 MAD
+      </div>
+      <div class="delivery-item">
+        <strong>Other Cities</strong>
+        40 MAD
+      </div>
+      <div class="delivery-item">
+        <strong>Delivery</strong>
+        3-4 business days
+      </div>
+    </div>
+
+    <div class="modal-tabs">
+      <div class="tab-header">
+        <button class="tab-btn active" onclick="switchTab('details', this)">Details</button>
+        <button class="tab-btn" onclick="switchTab('howTo', this)">How to Use</button>
+        <button class="tab-btn" onclick="switchTab('ingredients', this)">Ingredients</button>
+      </div>
+      <div class="tab-content active" id="tab-details">
+        <div class="tab-text" id="text-details">
+          ${renderTabText(p.details)}
+        </div>
+      </div>
+      <div class="tab-content" id="tab-howTo">
+        <div class="tab-text" id="text-howTo">
+          ${renderTabText(p.howToUse)}
+        </div>
+      </div>
+      <div class="tab-content" id="tab-ingredients">
+        <div class="tab-text" id="text-ingredients">
+          ${renderTabText(p.ingredients)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTabText(textObj) {
+  const langs = ['en','fr','ar','ko'];
+  const labels = { en:'🇬🇧 English', fr:'🇫🇷 Français', ar:'🇲🇦 العربية', ko:'🇰🇷 한국어' };
+  return langs.map((l, i) => `
+    <div class="lang-content ${l === currentLang ? 'active' : ''}" id="lc-${l}-${Math.random().toString(36).substr(2,5)}" data-lang="${l}">
+      <p style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-dark);margin-bottom:8px;">${labels[l]}</p>
+      <p ${l === 'ar' ? 'dir="rtl" style="text-align:right;"' : ''}>${textObj[l]}</p>
+    </div>
+  `).join('');
+}
+
+function updateModalLang() {
+  // Update all lang-content visibility based on current lang
+  document.querySelectorAll('.lang-content').forEach(el => {
+    el.classList.toggle('active', el.dataset.lang === currentLang);
+  });
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+  activeModal = null;
+}
+
+// ── VIDEO MODAL ───────────────────────────────────────────────────────
+function openVideoModal() {
+  document.getElementById('videoModal').classList.add('open');
+  const video = document.getElementById('videoPlayer');
+  video.play().catch(()=>{});
+}
+
+function closeVideoModal() {
+  document.getElementById('videoModal').classList.remove('open');
+  const video = document.getElementById('videoPlayer');
+  video.pause();
+  video.currentTime = 0;
+}
+
+// Click outside to close video modal
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeVideoModal();
+});
+
+// Click outside product modal to close
+document.getElementById('productModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── QTY ───────────────────────────────────────────────────────────────
+function changeQty(delta) {
+  const el = document.getElementById('qtyVal');
+  if (!el) return;
+  let v = parseInt(el.textContent) + delta;
+  if (v < 1) v = 1;
+  el.textContent = v;
+}
+
+// ── CART ──────────────────────────────────────────────────────────────
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (p.soldOut) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...p, qty: 1});
+  updateCartUI();
+  showToast(`${p.name.substring(0,28)}… added to cart`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((a,c) => a + c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((a,c) => a + c.price * c.qty, 0);
+  document.getElementById('cartTotal').textContent = `${total.toFixed(2)} MAD`;
+
+  const body = document.getElementById('cartBody');
+  if (cart.length === 0) {
+    body.innerHTML = `<div class="cart-empty">
+      <svg width="48" height="48" fill="none" stroke="var(--border)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <p>Your cart is empty</p>
+    </div>`;
+  } else {
+    body.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img" style="background:${item.color};display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 40 55" fill="none" stroke="rgba(100,90,80,0.4)" stroke-width="1.2" width="28" height="38">
+            <rect x="5" y="2" width="30" height="50" rx="4"/>
+          </svg>
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name.substring(0,35)}${item.name.length > 35 ? '…' : ''}</div>
+          <div class="cart-item-price">${item.qty} × ${item.price} MAD</div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────────
+function openSearch() {
+  document.getElementById('searchOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('searchInput').focus(), 100);
+}
+function closeSearch() {
+  document.getElementById('searchOverlay').classList.remove('open');
+}
+function handleSearch(e) {
+  if (e.key === 'Escape') closeSearch();
+}
+document.getElementById('searchOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeSearch();
+});
+
+// ── TOAST ─────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── INIT ──────────────────────────────────────────────────────────────
+renderProducts();
+</script>
+</body>
+</html>
+
